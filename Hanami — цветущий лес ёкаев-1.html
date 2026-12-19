@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanami — цветущий лес ёкаев</title>
+<meta name="claude:search" content="Страница ролевого флуда Hanami (HNM) в Telegram: как вступить, список фандомов и ролей, администрация и рест. Тёмно-красный дизайн в духе японской манги, карточки-аккордеоны, похоже на страницу правил сообщества.">
+<meta name="description" content="Hanami — ролевой флуд 16+. Анкета, роли, администрация, рест.">
+<meta name="theme-color" content="#1a0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=%E8%8A%B1%E8%A6%8B%E5%85%A5%E6%8E%9F%E5%BD%B9%E5%A6%96%E4%BC%91%E5%8D%B0" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecea; --bg2:#ebdedc; --ink:#2a1a1e; --soft:#6d5a5e; --line:rgba(42,26,30,.22);
+  --blood:#9c1c30; --petal:#d98a97; --night:#1a0c10; --night2:#26121a; --onnight:#f4e6e4;
+  --disp:'Playfair Display',Georgia,serif; --body:'Lora',Georgia,serif; --mono:'Space Mono','Courier New',monospace;
+  --edge:clamp(18px,4vw,48px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1c1014;--bg2:#24141a;--ink:#f1e2e0;--soft:#b79ea3;--line:rgba(241,226,224,.2);--blood:#e0566b;--night:#120709;--night2:#1c0e13}
+  :root:not([data-theme="light"]){color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1c1014;--bg2:#24141a;--ink:#f1e2e0;--soft:#b79ea3;--line:rgba(241,226,224,.2);--blood:#e0566b;--night:#120709;--night2:#1c0e13;color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1000px;margin:auto;padding-inline:var(--edge)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:60}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--night);color:var(--onnight);border-bottom:1px solid rgba(255,255,255,.14)}
+.top__row{max-width:1000px;margin:auto;padding:10px var(--edge);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font:900 20px var(--disp);letter-spacing:.04em;text-decoration:none}
+.brand small{font:400 10px var(--mono);color:var(--petal);margin-left:8px;letter-spacing:.14em}
+.tg{font:12px var(--mono);text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:7px 11px}
+.pills{max-width:1000px;margin:auto;padding:0 var(--edge) 10px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills a{flex:none;font:12px var(--mono);text-decoration:none;color:#d9c3c3;border:1px solid rgba(255,255,255,.18);padding:5px 10px}
+.pills a.on{background:var(--onnight);color:var(--night);border-color:var(--onnight)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,#4a1420 0,transparent 55%),var(--night);color:var(--onnight);padding:84px 0 70px}
+.hero .wrap{position:relative;z-index:2}
+.hero__init{font:13px var(--mono);color:var(--petal);letter-spacing:.06em;margin:0 0 18px}
+.hero h1{margin:0;font:900 clamp(72px,19vw,190px)/.85 var(--disp);letter-spacing:-.04em;font-style:italic}
+.hero h1 span{color:var(--blood);font-style:normal}
+.hero__tag{font:italic 600 clamp(19px,3.4vw,28px)/1.35 var(--disp);margin:24px 0 10px;max-width:520px}
+.hero__lead{max-width:430px;color:#d7c1c2;margin:0 0 28px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;font:12px var(--mono);letter-spacing:.08em;text-decoration:none;padding:13px 20px;border:1px solid var(--onnight);color:var(--onnight);cursor:pointer;background:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--fill{background:var(--blood);border-color:var(--blood);color:#fff;box-shadow:5px 5px 0 rgba(217,138,151,.28)}
+.petal{position:absolute;z-index:1;pointer-events:none;opacity:.5}
+.p1{width:360px;right:-90px;top:-70px;transform:rotate(18deg)}
+.p2{width:200px;right:90px;bottom:-40px;transform:rotate(-30deg);opacity:.28}
+.p3{width:120px;left:-30px;bottom:30px;transform:rotate(60deg);opacity:.22}
+
+/* sections */
+section.s{padding:78px 0 56px}
+section.s.alt{background:var(--bg2)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:12px var(--mono);color:var(--soft);margin:0 0 10px}
+.eyebrow b{color:var(--blood)}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font:900 clamp(30px,6vw,46px)/1.05 var(--disp);margin:0 0 10px;letter-spacing:-.02em}
+.desc{color:var(--soft);max-width:560px;margin:0 0 28px}
+
+.quote{position:relative;background:var(--bg);border:1px solid var(--line);padding:22px 22px 22px 54px;margin:0 0 14px}
+.alt .quote{background:var(--bg)}
+.quote::before{content:"“";position:absolute;left:14px;top:2px;font:900 62px/1 var(--disp);color:var(--blood);opacity:.7}
+.quote p{margin:0}
+.status{display:inline-flex;gap:0;font:13px var(--mono);margin:6px 0 20px;border:1px solid var(--line)}
+.status span{padding:6px 14px}
+.status .open{background:var(--blood);color:#fff}
+.status .closed{text-decoration:line-through;color:var(--soft)}
+
+.stack{display:grid;gap:10px}
+.card{position:relative;background:var(--bg);border:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+.card__row{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.card__row:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.card__num{font:700 13px var(--mono);color:var(--blood);min-width:24px}
+.card__title{flex:1;font:700 19px/1.25 var(--disp)}
+.card__sub{font:12px var(--mono);color:var(--soft)}
+.plus{width:22px;height:22px;flex:none;transition:transform .3s}
+.card.open .plus{transform:rotate(45deg)}
+.card__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.card.open .card__panel{grid-template-rows:1fr}
+.card__in{overflow:hidden}
+.card__in>div{padding:0 18px 18px 56px}
+.card__in p{margin:0 0 8px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{padding:5px 0 5px 22px;position:relative}
+.ticks li::before{content:"❀";position:absolute;left:0;color:var(--blood);font-size:13px;top:7px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.chips span{font:13px var(--mono);border:1px solid var(--line);padding:5px 11px;background:var(--bg)}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line);margin:0 0 20px;background:var(--bg)}
+.form div{padding:16px 18px;border:0 solid var(--line);border-width:0 1px 1px 0;font-weight:500}
+.form div i{display:block;font:700 12px var(--mono);color:var(--blood);font-style:normal;margin-bottom:2px}
+
+.note{display:flex;gap:16px;align-items:flex-start;border:1px dashed var(--blood);padding:18px;margin-top:24px;background:var(--bg)}
+.note b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blood);color:#fff;display:grid;place-items:center;font:900 20px var(--disp)}
+.note p{margin:0}
+
+footer{background:var(--night);color:var(--onnight);text-align:center;padding:70px 0 calc(50px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
+footer .wrap{position:relative;z-index:2}
+footer h2{font-style:italic}
+footer p{color:#d7c1c2;max-width:440px;margin:0 auto 26px}
+.tags{font:13px var(--mono);color:var(--petal);margin-top:34px}
+.accept{margin-top:26px}
+.accept__ok{margin:14px 0 0;border:1px dashed var(--blood);padding:12px 16px;display:inline-block}
+.patent{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.patent li{border:1px solid var(--line);background:var(--bg2);padding:14px 16px 14px 40px;position:relative}
+.patent li::before{content:"❀";position:absolute;left:15px;color:var(--blood)}
+.hero,:root{--branch:#7a3a47}
+:root:not(.x){--branch:#4a2229}
+.hero{--branch:#7a3a47}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--branch:#8a4a58}}
+:root[data-theme="dark"]{--branch:#8a4a58}
+section.s{overflow:hidden}
+.wave{height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='%231a0c10' stroke='%238e2538' stroke-width='1'%3E%3Ccircle cx='20' cy='10' r='20'/%3E%3Ccircle cx='20' cy='10' r='15'/%3E%3Ccircle cx='20' cy='10' r='10'/%3E%3Ccircle cx='20' cy='10' r='5'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='0' cy='20' r='15'/%3E%3Ccircle cx='0' cy='20' r='10'/%3E%3Ccircle cx='0' cy='20' r='5'/%3E%3Ccircle cx='40' cy='20' r='20'/%3E%3Ccircle cx='40' cy='20' r='15'/%3E%3Ccircle cx='40' cy='20' r='10'/%3E%3Ccircle cx='40' cy='20' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 20px;border-top:2px solid #8e2538}
+.hero__branch{position:absolute;right:0;top:0;width:min(440px,75%);z-index:1}
+.hero__art{position:absolute;right:-10px;bottom:0;width:min(520px,92%);z-index:1}
+.hero__kanji{position:absolute;left:var(--edge);bottom:12px;writing-mode:vertical-rl;font:700 64px/1 'Shippori Mincho',serif;color:rgba(217,138,151,.25);z-index:1}
+.hero__lead,.hero__tag,.hero h1{text-shadow:0 1px 12px #1a0c10}
+.corner{position:absolute;right:-30px;top:-6px;width:min(300px,55%);opacity:.9;pointer-events:none}
+.hanko{display:inline-grid;place-items:center;width:40px;height:40px;margin-right:12px;vertical-align:middle;background:var(--blood);color:#fff;font:700 24px/1 'Shippori Mincho',serif;transform:rotate(-4deg)}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.cl li:first-child{border-top:0}
+.cl i{flex:none;font:700 12px/2 var(--mono);font-style:normal;color:var(--blood);min-width:36px}
+.cl span{flex:1}
+@media (max-width:560px){.hero__art{opacity:.5}.hero__kanji{display:none}.corner{opacity:.55;width:180px}}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.hero__fuji{left:-30px;bottom:0;width:min(720px,110%);opacity:.55}
+.hero__c1{top:96px;left:34%;width:190px}
+.hero__c2{top:250px;right:38%;width:130px;opacity:.7}
+.hero__cr1{top:46%;right:7%;width:92px;z-index:2;transform:rotate(-8deg)}
+.hero__cr2{top:19%;left:52%;width:54px;transform:scaleX(-1) rotate(-6deg);opacity:.85}
+.fan{right:-26px;top:22px;width:min(230px,42%);transform:rotate(14deg)}
+.koi{right:10px;bottom:14px;width:min(260px,55%)}
+.bam{top:0;bottom:0;width:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='400'%3E%3Crect x='34' width='12' height='400' fill='%236b8a63'/%3E%3Crect x='38' width='2' height='400' fill='%238aa881'/%3E%3Crect x='32' y='98' width='16' height='5' fill='%23435d40'/%3E%3Crect x='32' y='198' width='16' height='5' fill='%23435d40'/%3E%3Crect x='32' y='298' width='16' height='5' fill='%23435d40'/%3E%3Crect x='32' y='398' width='16' height='5' fill='%23435d40'/%3E%3Cpath d='M46 100Q76 80 88 92Q70 106 46 104Z' fill='%237ea173'/%3E%3Cpath d='M46 112Q70 104 84 116Q64 122 46 116Z' fill='%237ea173'/%3E%3Cpath d='M34 300Q8 282 0 292Q16 306 34 304Z' fill='%237ea173'/%3E%3Cpath d='M34 312Q12 306 4 318Q22 324 34 318Z' fill='%237ea173'/%3E%3C/svg%3E") repeat-y;opacity:.55}
+.bam-l{left:-34px}.bam-r{right:-34px;transform:scaleX(-1)}
+.foot__cr{right:12%;top:24px;width:70px;transform:rotate(-10deg)}
+section.s.alt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%239c1c30' stroke-opacity='.14'%3E%3Ccircle cx='0' cy='0' r='20'/%3E%3Ccircle cx='40' cy='0' r='20'/%3E%3Ccircle cx='0' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E")}
+@media (max-width:700px){.bam{opacity:.28}.hero__cr2,.hero__c2{display:none}.hero__cr1{right:2%;width:64px;opacity:.7}.fan{opacity:.6}.koi{opacity:.7}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){.card__in>div{padding-left:18px}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flower" viewBox="-20 -20 40 40"><g fill="#f2b8c2"><path id="pt" d="M0 0C-10-5-9-16-2-19L0-16 2-19C9-16 10-5 0 0Z"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><circle r="3" fill="#9c1c30"/></symbol>
+<symbol id="branch" viewBox="0 0 420 300"><g fill="none" stroke-linecap="round" style="stroke:var(--branch,#5b2a33)"><path stroke-width="6" d="M420 10C340 30 300 70 240 100S120 150 30 150"/><path stroke-width="3.5" d="M300 62C292 100 280 125 252 160M200 118C190 160 150 190 110 205M352 28C362 60 352 90 330 112"/></g>
+<use href="#flower" x="380" y="0" width="38" height="38"/><use href="#flower" x="326" y="22" width="32" height="32"/><use href="#flower" x="284" y="50" width="36" height="36"/><use href="#flower" x="232" y="82" width="32" height="32"/><use href="#flower" x="176" y="112" width="36" height="36"/><use href="#flower" x="118" y="132" width="30" height="30"/><use href="#flower" x="60" y="132" width="34" height="34"/><use href="#flower" x="268" y="140" width="30" height="30"/><use href="#flower" x="92" y="186" width="30" height="30"/><use href="#flower" x="334" y="100" width="28" height="28"/></symbol>
+<symbol id="lantern" viewBox="0 0 60 100"><rect x="18" y="0" width="24" height="7" fill="#3b1a22"/><ellipse cx="30" cy="48" rx="26" ry="40" fill="#b3223a"/><path d="M8 30Q30 40 52 30M4 48Q30 60 56 48M8 66Q30 76 52 66" fill="none" stroke="#6e1224" stroke-width="2"/><rect x="18" y="86" width="24" height="7" fill="#3b1a22"/><path d="M30 93V100" stroke="#3b1a22" stroke-width="2"/></symbol>
+<symbol id="torii" viewBox="0 0 200 170"><g fill="#b3223a"><path d="M0 22Q100 4 200 22L194 38Q100 24 6 38Z"/><rect x="14" y="38" width="172" height="8"/><rect x="28" y="66" width="144" height="9"/><rect x="40" y="46" width="15" height="124"/><rect x="145" y="46" width="15" height="124"/><rect x="92" y="46" width="16" height="20"/></g></symbol>
+<symbol id="cloud" viewBox="0 0 200 60"><path d="M8 52Q6 36 28 36Q34 14 60 20Q76 4 102 18Q126 8 142 26Q172 20 176 40Q196 40 192 52Z" fill="#f1d3d6" fill-opacity=".1" stroke="#d98a97" stroke-opacity=".55" stroke-width="2"/></symbol>
+<symbol id="fuji" viewBox="0 0 300 120"><path d="M0 120L108 22 130 14 152 22 300 120Z" fill="#2b1319"/><path d="M92 38L108 22 130 14 152 22 168 38 152 32 138 44 126 30 112 44 102 33Z" fill="#f1d3d6"/></symbol>
+<symbol id="crane" viewBox="0 0 120 100"><path d="M14 58Q58 6 112 28Q72 38 52 72Z" fill="#f6e9e9"/><path d="M36 64Q70 50 98 70Q68 84 36 64Z" fill="#f6e9e9"/><path d="M36 64L8 82 40 72Z" fill="#6e1224"/><path d="M96 68Q112 50 102 30" fill="none" stroke="#f6e9e9" stroke-width="3"/><circle cx="103" cy="25" r="5" fill="#f6e9e9"/><circle cx="104" cy="21" r="2.2" fill="#b3223a"/></symbol>
+<symbol id="fan" viewBox="0 -10 200 130"><path d="M100 110L10 40A114 114 0 0 1 190 40Z" fill="#b3223a"/><path d="M100 110L40 13M100 110L76-1M100 110L124-1M100 110L160 13" stroke="#6e1224" stroke-width="1.5"/><path d="M10 40A114 114 0 0 1 190 40" fill="none" stroke="#f1d3d6" stroke-width="3"/><path d="M100 110L96 125 104 125Z" fill="#3b1a22"/><use href="#flower" x="82" y="22" width="36" height="36"/></symbol>
+<symbol id="koi" viewBox="0 0 160 70"><path d="M128 35L158 10Q146 35 158 60Z" fill="#e0646f"/><path d="M8 35Q40 4 90 24Q120 32 130 35Q120 40 90 46Q40 66 8 35Z" fill="#c4303f"/><path d="M50 22Q70 16 84 28Q66 32 50 22Z" fill="#f6e9e9"/><ellipse cx="102" cy="38" rx="14" ry="5" fill="#f6e9e9"/><circle cx="24" cy="32" r="2.5" fill="#1a0c10"/><path d="M60 46Q70 62 84 58Q78 48 70 46Z" fill="#e0646f"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="top__row">
+    <a class="brand" href="#top">Hanami<small>HNM</small></a>
+    <a class="tg" href="https://t.me/HNM_lf" target="_blank" rel="noopener">home</a>
+  </div>
+  <nav class="pills" id="pills">
+    <a href="#join" class="on">Вступить</a>
+    <a href="#rules">Правила</a>
+    <a href="#roles">Роли</a>
+    <a href="#admins">Администрация</a>
+    <a href="#rest">Рест</a>
+    <a href="#patent">Патент</a>
+  </nav>
+</header>
+
+<div id="top"></div>
+<section class="hero">
+  <svg class="deco hero__fuji" viewBox="0 0 300 120" aria-hidden="true"><use href="#fuji"/></svg>
+  <svg class="deco hero__c1" viewBox="0 0 200 60" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="deco hero__c2" viewBox="0 0 200 60" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="deco hero__cr1" viewBox="0 0 120 100" aria-hidden="true"><use href="#crane"/></svg>
+  <svg class="deco hero__cr2" viewBox="0 0 120 100" aria-hidden="true"><use href="#crane"/></svg>
+  <svg class="hero__branch" viewBox="0 0 420 300" aria-hidden="true"><use href="#branch"/><path d="M160 122V168M270 92V124" stroke="#3b1a22" stroke-width="2"/><use href="#lantern" x="138" y="166" width="44" height="73"/><use href="#lantern" x="250" y="124" width="40" height="66"/></svg>
+  <svg class="hero__art" viewBox="0 0 520 380" aria-hidden="true"><circle cx="270" cy="150" r="118" fill="#f1d3d6"/><use href="#torii" x="150" y="120" width="240" height="204"/></svg>
+  <div class="hero__kanji" aria-hidden="true">花見</div>
+  <div class="wrap">
+    <p class="hero__init">INITIAL :: #HNM #Hnm #H❀</p>
+    <h1>Hanami<span> ❀</span></h1>
+    <p class="hero__tag">Добро пожаловать в цветущий лес ёкаев.</p>
+    <p class="hero__lead">Ролевой флуд по аниме, играм, книгам, сериалам и не только. Возраст участников — строго 16+.</p>
+    <div class="btns">
+      <a class="btn btn--fill" href="#join">Как вступить</a>
+      <a class="btn" href="https://t.me/HNM_inf" target="_blank" rel="noopener">@HNM_inf</a>
+    </div>
+  </div>
+</section>
+<div class="wave" aria-hidden="true"></div>
+
+<section class="s" id="join">
+  <div class="wrap">
+    <p class="eyebrow"><b>01</b> вступление</p>
+    <h2><span class="hanko" aria-hidden="true">入</span>Как попасть в лес</h2>
+    <p class="desc">Создайте анкету по шаблону и отправьте её боту флуда. Ссылка на бота закреплена в инфо-канале.</p>
+
+    <div class="status" aria-label="Статус набора"><span class="open">OPEN</span><span class="closed">CLOSED</span></div>
+
+    <div class="form">
+      <div><i>1)</i>Роль ваша</div>
+      <div><i>2)</i>Ваш юзер</div>
+      <div><i>3)</i>Фандом</div>
+      <div><i>4)</i>Кодовое слово</div>
+      <div><i>5)</i>Подписались на инфо и лайф</div>
+      <div><i>6)</i>Доки, что вам 16+ (19 правило)</div>
+    </div>
+    <div class="btns"><a class="btn btn--fill" href="https://t.me/HNM_inf" target="_blank" rel="noopener">Открыть инфо-канал</a></div>
+  </div>
+</section>
+
+<section class="s alt" id="rules">
+  <div class="wrap">
+  <svg class="corner" viewBox="0 0 420 300" aria-hidden="true"><use href="#branch"/></svg>
+      <p class="eyebrow"><b>02</b> правила</p>
+    <h2><span class="hanko" aria-hidden="true">掟</span>Правила леса</h2>
+    <p class="desc">Полный текст правил. Нажмите на пункт, чтобы раскрыть его. Кодовое слово для анкеты спрятано в одном из пунктов.</p>
+    <div class="stack open-all">
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">01</span><span class="card__title">Спам</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>1.1</i><span>Запрещён любой вид спама, а именно: стикеры, сообщения с одинаковым содержанием, команды ботов (если вы активировали команду, и она не сработала с первого раза, то это не считается), фотографии и другие медиафайлы.</span></li><li><i>1.2</i><span>При нарушении карается варном и мутом на сутки.</span></li><li><i>1.3</i><span>Спам начинается от 4 команд или отправленных фото/стикеров.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">02</span><span class="card__title">Оскорбления</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>2.1</i><span>Не оскорблять участников (только в шутку). Если участник сказал, что ему некомфортно и не нравятся подобные оскорбления (даже в шутку), то просьба прекратить и не нарушать личные границы человека. Соблюдайте границы дозволенного.</span></li><li><i>2.2</i><span>Клевета на участника проекта.</span></li><li><i>2.3</i><span>При нарушении карается варном.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">03</span><span class="card__title">Нецензурная лексика</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>3.1</i><span>Можно, но если какому-то участнику не приятна она в свой адрес, то просьба не употреблять в общении к нему.</span></li><li><i>3.2</i><span>Не карается варном.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">04</span><span class="card__title">Реклама</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>4.1</i><span>Запрещена любая реклама услуг (платных и бесплатных), других ролевых проектов и флудов, услуги рейдеров/доксеров и остальных. Но если же вы хотите прорекламировать например свой тгк или тик ток аккаунт, то обсудите это с админами. Контент должен их удовлетворить.</span></li><li><i>4.2</i><span>При нарушении карается варном.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">05</span><span class="card__title">Созывы</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>5.1</i><span>Без разрешения администрации кидать «каллы» запрещено.</span></li><li><i>5.2</i><span>При нарушении карается варном.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">06</span><span class="card__title">Неприемлемый контент и контент 18+</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>6.1</i><span>К неприемлемому контенту относятся расчленёнка и тому подобные темы.</span></li><li><i>6.2</i><span>Контент 18+ можно отправлять, но в разумных количествах, а также нужно скрывать под спойлер и по возможности ставить NSFW. Если вы отправили свастику, то уточните, что это исключительно юмор.</span></li><li><i>6.3</i><span>В первом случае при нарушении карается варном. Во втором случае зависит от контента. Администрация в полном праве выдать варн на своё усмотрение.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">07</span><span class="card__title">Обсуждение политики</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>7.1</i><span>Разрешена в шуточном контексте, если обе или более стороны воспринимают это как шутку.</span></li><li><i>7.2</i><span>Администрация в полном праве выдать варн на своё усмотрение.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">08</span><span class="card__title">Отсутствие активности</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>8.1</i><span>Мы бы хотели видеть в своём чате активных участников.</span></li><li><i>8.2</i><span>В случае отсутствия активности в течение 4 дней — удаление из проекта.</span></li><li><i>8.3</i><span>Норма сообщений 130 сообщений.</span></li><li><i>8.4</i><span>Если у вас не хватает до нормы 20 сообщений, то вам дают варн. Если меньше, то бан. Нельзя брать рест, если вы уже его брали и количество дней не прошло.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">09</span><span class="card__title">Уход из проекта</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>9.1</i><span>Если вы планируете покинуть наш проект, то большая просьба уведомлять так: «Роль — …», «Причина — что бы нам улучшить наш проект», «Отметка владельца».</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">10</span><span class="card__title">Возвращение в проект</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>10.1</i><span>Вы всегда можете вернуться в проект, если на вас не поступали жалобы и вы вели себя адекватно.</span></li><li><i>10.2</i><span>Вы можете вернуться в проект 3 раза, кроме этих случаев: вы были забанены из-за жалоб.</span></li><li><i>10.3</i><span>Если вы были забанены, то вы не можете вернуться в проект в любом случае.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">11</span><span class="card__title">Совместное пребывание в чате с друзьями</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>11.1</i><span>Вам никто не запрещает общаться с друзьями, однако просим вас не забывать и про остальных участников проекта. Ведь чат был создан изначально для общения группы лиц, а не для парочки друзей.</span></li><li><i>11.2</i><span>Ведите себя адекватно в совместном чате и обращайте внимание и на других участников.</span></li><li><i>11.3</i><span>При нарушении карается варном.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">12</span><span class="card__title">Неприемлемое поведение</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>12.1</i><span>Если вы ведёте себя неподобающе в личных сообщениях принимающего, то он имеет полное право отказать вам во вступлении в общий чат.</span></li><li><i>12.2</i><span>Если вы ведёте себя неадекватно в общем чате, то администрация имеет право исключить вас из проекта без предупреждений и раздумий.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">13</span><span class="card__title">Странные и подозрительные аккаунты</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>13.1</i><span>Если принимающий посчитал ваш аккаунт подозрительным, то он имеет право отказать вам во вступлении в проект, а также отправить вас в чёрный список.</span></li><li><i>13.2</i><span>Если вам не отвечают, то это можно считать отказом во вступлении.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">14</span><span class="card__title">Доведение участника до выхода из проекта</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>14.1</i><span>Если вы довели участника до выхода из чата, то вы моментально получаете варн.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">15</span><span class="card__title">Слив информации из чата</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>15.1</i><span>Если вас заподозрили в таком деянии, то вас сразу же исключают из проекта. (Админка так же не имеет права сливать какую-либо информацию из админ-чата) — карается варном.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">16</span><span class="card__title">Кража и переманивание участников</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>16.1</i><span>Если администрация узнает о переманивании людей в свои чаты, то вы автоматически удаляетесь из проекта.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">17</span><span class="card__title">Общение во время чистки</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>17.1</i><span>Во время чистки нельзя переписываться (просто общаться/набивать норму). У вас была неделя на то, чтобы набрать норму. Также вы мешаете владельцу чистить чат.</span></li><li><i>Кодовое слово</i><span>фокус-покус.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">18</span><span class="card__title">Общение в нашем Discord-сервере</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>18.1</i><span>Просмотр 18+ контента разрешён, если вы заранее всех предупредили.</span></li><li><i>18.2</i><span>Контент расчленёнки смотреть запрещено, если вы не смотрите, например, какой-нибудь фильм.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">19</span><span class="card__title">Возраст</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>19.1</i><span>В нашем флуде строго участники от 16 лет.</span></li><li><i>19.2</i><span>Мы не имеем права просить у вас документы! Поэтому любые доказательства, что вам больше 16 лет, — с бумажкой с вашим юзом.</span></li><li><i>19.3</i><span>В случае обмана вы будете удалены из проекта, как только обман вскроется.</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">20</span><span class="card__title">Жалобы</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>20.1</i><span>Жалобы должны быть обоснованы (прикрепление доказательств в бота для жалоб).</span></li><li><i>20.2</i><span>Жалобы не должны быть вызваны личной неприязнью к другому участнику и должны быть аргументированы (пункт 20.1).</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">21</span><span class="card__title">Конфликты</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>21.1</i><span>Старайтесь избегать конфликтов. Если конфликт всё же состоялся, то перейдите в лс и обсудите его между собой.</span></li><li><i>21.2</i><span>Если в конфликте замешаны больше 2-х человек и в личных сообщениях обсудить не получится, а избежать конфликт уже невозможно, то позовите админа, ответственного за конфликты. Его вы можете уточнить у любого администратора.</span></li><li><i>21.3</i><span>Все участники конфликта получат в наказание по варну. Но всё зависит от решения ответственного администратора — «админ по конфликтам».</span></li></ol></div></div></div></div>
+<div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">22</span><span class="card__title">Игры</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button><div class="card__panel"><div class="card__in"><div><ol class="cl"><li><i>22.1</i><span>Если участник во время игры мешает другим, то администрация имеет право выдать ему варн/мут на своё усмотрение.</span></li></ol></div></div></div></div>
+</div>
+    <div class="btns" style="margin-top:22px"><a class="btn" href="https://telegra.ph/PRAVILA-10-04-270" target="_blank" rel="noopener">Правила на Telegra.ph</a></div>
+  </div>
+</section>
+
+<section class="s" id="roles">
+  <svg class="deco fan" viewBox="0 -10 200 130" aria-hidden="true"><use href="#fan"/></svg>
+  <div class="wrap">
+    <p class="eyebrow"><b>03</b> роли</p>
+    <h2><span class="hanko" aria-hidden="true">役</span>Цветов в лесу много</h2>
+    <p class="desc">Роль можно выбрать из любого фандома. Полный список занятых ролей ведётся в канале «РОЛИИ Hanami».</p>
+    <div class="chips" aria-label="Категории фандомов">
+      <span>аниме</span><span>игры</span><span>визуальные новеллы</span><span>книги</span><span>манга</span><span>манхвы</span><span>блогеры</span><span>стримеры</span><span>мультфильмы</span><span>фильмы</span><span>сериалы</span>
+    </div>
+
+    <div class="stack">
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">01</span><span class="card__title">Аниме и манга</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><ul class="ticks">
+          <li>Атака титанов — Микаса</li><li>Блич — Улькиорра, Рукия</li><li>Ван Пис — Санджи</li><li>Евангелион — Каору</li><li>Тетрадь смерти — Мэлло, Рюк</li><li>Токийский гуль — Ризе, Тоука, Канеки, Сузуя</li><li>Токийские мстители — Чифую, Кадзутора</li><li>Человек-бензопила — Денджи</li><li>Хантер х Хантер — Киллуа Золдик</li>
+        </ul></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">02</span><span class="card__title">Игры</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><ul class="ticks">
+          <li>Андертейл — Чара</li><li>Геншин — Водяница, Весна, Сиджвин, Тарталья, Цзы Бай, Коломбина, Царица</li><li>Данганронпа — Монокума</li><li>Хонкай: Стар Рейл — Бутхилл, Зарянка, Темень, Эшвейл</li><li>Ультракилл — V1</li><li>Tomb Raider — Лара Крофт</li>
+        </ul></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">03</span><span class="card__title">Книги, сериалы, блогеры и другое</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><ul class="ticks">
+          <li>Мемуары Ванитаса — Ванитас</li><li>Хоумстак — Соллукс Каптор</li><li>Сверхъестественное — Сэм</li><li>Конь Боджек — Боджек</li><li>Вокалоиды — Мейку Химе</li><li>Стримеры — Реджибой</li><li>Черепашки-ниндзя — Микеланджело</li>
+        </ul>
+        <p style="margin-top:10px;color:var(--soft);font-size:14px">Это часть списка. Остальное смотрите в канале «РОЛИИ Hanami».</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="admins">
+  <div class="deco bam bam-l" aria-hidden="true"></div><div class="deco bam bam-r" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><b>04</b> администрация</p>
+    <h2><span class="hanko" aria-hidden="true">妖</span>Что за ёкаи наши админы?</h2>
+    <p class="desc">Все обязанности обговариваются лично с главным клоуном. Клоунада всегда рада помощи и встрече с новыми шутами-помощниками, а работа хорошо оценивается и поощряется.</p>
+
+    <div class="stack">
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">1</span><span class="card__title">Главный ками — Ювви<br><span class="card__sub">роль: Сатоко</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Владелец флуда. Выполняет все обязанности, делает видео, следит за чатом, заключает союзы. Делает оформление всего проекта.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">2</span><span class="card__title">Цукумогами — Кэссиди<br><span class="card__sub">роль: Каору</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Художник проекта.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">3</span><span class="card__title">Оками — Руми<br><span class="card__sub">роль: Люси</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Следящий, отвечает за союзы. Следит за союзниками, делает репосты, активит в лайф союзников, заключает союзы.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">4</span><span class="card__title">Цуру — Дмитрий<br><span class="card__sub">роль: Денджи</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Админ по вливанию. Вливает ньюшек, следит за неактивами, помогает набирать норму. Ведёт список рестов.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">5</span><span class="card__title">Юрэй — Мрау<br><span class="card__sub">роль: Чи</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Активист. Делает актив-посты, которые помогают набирать норму и начать диалог.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">6</span><span class="card__title">Мокумокурэн — Агапе<br><span class="card__sub">роль: Агапе</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Интерактивщик. Делает интерактивы и творческие развлечения для участников.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">7</span><span class="card__title">Мокумокурэн — Каспер<br><span class="card__sub">роль: Бутхилл</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Интерактивщик. Делает интерактивы и творческие развлечения для участников.</p></div></div></div></div>
+
+      <div class="card"><button class="card__row" type="button" aria-expanded="false"><span class="card__num">8</span><span class="card__title">Норппэрапон — Интеллигент<br><span class="card__sub">роль: Мэлло</span></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="card__panel"><div class="card__in"><div><p>Монтажёр. Делает видео для рекламы, занимается продвижением аккаунта в ТикТоке.</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="rest">
+  <svg class="deco koi" viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="#8e2538" stroke-opacity=".4"><circle cx="70" cy="58" r="44"/><circle cx="70" cy="58" r="28"/><circle cx="170" cy="92" r="26"/></g><use href="#koi" x="20" y="28" width="150" height="66"/><use href="#koi" x="130" y="70" width="90" height="40"/></svg>
+  <div class="wrap">
+    <p class="eyebrow"><b>05</b> рест</p>
+    <h2><span class="hanko" aria-hidden="true">休</span>Отдых от проекта</h2>
+    <p class="desc">Рест — это отдых от проекта и общения. Его можно взять в любой момент, от 3 дней до 1 месяца. Если ситуация стала хуже, рест можно продлить.</p>
+
+    <div class="quote"><p>Напишите анкету нашему боту. Условия следующего реста можно уточнить в правилах.</p></div>
+
+    <div class="form">
+      <div><i>1)</i>Роль</div>
+      <div><i>2)</i>Юз</div>
+      <div><i>3)</i>Причина (по желанию)</div>
+      <div><i>4)</i>Срок</div>
+    </div>
+
+    <div class="note"><b>3–30</b><p><strong>От 3 дней до месяца.</strong> Анкета отправляется боту, куда и анкета для вступления: ссылка в инфо-канале.</p></div>
+  </div>
+</section>
+
+<section class="s alt" id="patent">
+  <div class="wrap">
+  <svg class="corner" viewBox="0 0 420 300" aria-hidden="true"><use href="#branch"/></svg>
+      <p class="eyebrow"><b>06</b> патент</p>
+    <h2><span class="hanko" aria-hidden="true">印</span>Патент</h2>
+    <p class="desc">4 октября 2026, от Deadly CloWNery 🎪. Наш патент стоит на:</p>
+    <ul class="patent">
+      <li>название проекта</li><li>оформление постов</li><li>инициалы нашего проекта</li><li>рубрики, придуманные нами</li><li>тематика проекта</li><li>сленг проекта</li><li>стикеры проекта</li><li>прем эмодзи проекта</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"></div>
+<footer id="contact">
+  <div class="deco bam bam-l" aria-hidden="true"></div><div class="deco bam bam-r" aria-hidden="true"></div>
+  <svg class="deco foot__cr" viewBox="0 0 120 100" aria-hidden="true"><use href="#crane"/></svg>
+  <div class="wrap">
+    <h2>Ждём вас в лесу</h2>
+    <p>Подпишитесь на инфо-канал, заполните анкету и выберите роль по любому фандому.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn btn--fill" href="https://t.me/HNM_inf" target="_blank" rel="noopener">Инфо-канал</a>
+      <a class="btn" href="https://t.me/HNM_lf" target="_blank" rel="noopener">Home</a>
+      <a class="btn" href="https://www.tiktok.com/@deadlyclownery" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p class="tags">INITIAL :: #HNM #Hnm #H❀</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.card__row').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.parentElement, o=c.classList.toggle('open');
+    b.setAttribute('aria-expanded',o);
+  });
+});
+var links=[].slice.call(document.querySelectorAll('#pills a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function spy(){
+  var y=window.scrollY+160, cur=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+}
+window.addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>
